@@ -91,7 +91,7 @@ The Workflow Designer triggers the following events during a run. Use them to sh
 |---|---|
 | `executionStarted` | Triggers when a run starts, after the workflow passes validation. Its `workflow` argument contains the workflow being run. |
 | `executionStepStarted` | Triggers when the run reaches a step, before the step runs. Its arguments contain the `step`, the `stepResults` so far, the `previousStep`, the `incomingConnection`, and the `outgoingConnections`. |
-| `executionStepCompleted` | Triggers after a step completes. Its `result` argument contains the step's response, and `outputPort` tells you which port the run continues from, which identifies the branch taken by Condition and Switch steps. |
+| `executionStepCompleted` | Triggers after a step completes. Its `result` argument contains the step's response, `outputPort` identifies the port the run continues from, and `followedConnection` is the connection selected from that port. `followedConnection` is `undefined` when there is no connection on the selected output, such as for an End step. |
 | `executionStepFailed` | Triggers when a step fails. Its `error` argument contains the `code` and `message` of the failure. |
 | `executionCompleted` | Triggers once when a run ends, whatever the outcome, including a stopped run and a run that doesn't start because validation found errors. Its `result` argument contains the `WorkflowExecutionResult`. |
 
