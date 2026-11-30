@@ -33,7 +33,6 @@ The diagram decides which elements to render from their stored position and size
 * **Viewport and buffer:** The diagram renders elements that intersect the viewport plus a buffer around it. The buffer lets elements appear before they scroll into view, which avoids visible pop-in during small pans.
 * **Out-of-view elements:** Elements outside the buffer remain in the model but have no wrapper and no DOM output.
 * **Connectors:** A connector is rendered when any part of its path crosses the viewport, even if both end nodes are off-screen.
-* **Wrapper reuse:** A wrapper is created the first time an element needs rendering. It is kept afterward and reused when the element scrolls back into view. Wrappers are released only when the element is deleted, after an export or print operation, or when the diagram is disposed.
 * **On-demand creation:** Operations that need an element's wrapper, such as export or print, create it temporarily.
 
 ### Groups and containers
@@ -48,19 +47,6 @@ Groups, nested groups, swimlanes, and container nodes are treated as a single un
 The number of wrappers grows with the number of elements shown, not with the size of the model. For example, a 10,000-node diagram with about 50 visible nodes creates wrappers for roughly those 50 nodes plus the buffer.
 
 Because wrappers are kept, memory use and DOM size grow as you move to new regions of the diagram. They do not shrink when you scroll away.
-
-### Loading indicator while scrolling
-
-When you scroll quickly into an area with elements that have not been rendered yet, the diagram shows a spinner in the center of the viewport until those elements finish rendering. The spinner:
-
-* Appears automatically when virtualization is enabled. There is no property to configure it.
-* Does not appear for scrolling over empty areas or over elements already rendered.
-* Does not appear during initial load, export, print, or loading a saved diagram.
-* Does not block mouse, keyboard, or scroll input.
-
-> Virtualization changes rendering only. All nodes and connectors stay available in the diagram model whether or not they are rendered.
-
-## Example
 
 The following example adds 5,000 nodes. Only the nodes near the viewport are rendered.
 
@@ -99,7 +85,6 @@ The following example adds 5,000 nodes. Only the nodes near the viewport are ren
 Virtualized elements behave the same as rendered elements:
 
 * **API calls:** Selecting, moving, aligning, laying out, and routing work on elements that are not rendered.
-* **Selection and editing:** Selected elements, elements being dragged, resized, or rotated, and text being edited stay rendered, even if they move past the viewport edge.
 * **Export and print:** The diagram temporarily creates wrappers for every element so the output is complete. It then restores virtualization.
 * **Save and load:** Saved data contains only the model. When you load a diagram, only elements in the viewport and buffer are rendered. Position and size data remain available for the rest.
 * **Templates:** State in Razor component templates is preserved when elements scroll out of and back into view.
