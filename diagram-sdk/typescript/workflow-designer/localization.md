@@ -32,7 +32,7 @@ For right-to-left languages, such as Arabic and Hebrew, also set the `enableRtl`
 
 ## Default locale
 
-The following table lists all 474 localization keys and their default English text. Some keys, such as `'Action Type'` and `'Time Zone'`, are the English labels themselves and contain spaces; use them exactly as shown, in quotes, in your `L10n.load` object. Text such as `{0}` is a placeholder that the designer replaces with a value, so keep it in your translation.
+The following table lists all 472 localization keys and their default English text. Some keys, such as `'Action Type'` and `'Time Zone'`, are the English labels themselves and contain spaces; use them exactly as shown, in quotes, in your `L10n.load` object. Text such as `{0}` is a placeholder that the designer replaces with a value, so keep it in your translation.
 
 | Key | Default text |
 |---|---|
@@ -131,7 +131,7 @@ The following table lists all 474 localization keys and their default English te
 | `errorImportInvalidJson` | Workflow JSON is not valid JSON. |
 | `errorImportIds` | Workflow item IDs must be non-empty and unique. |
 | `errorImportTooLarge` | Workflow JSON exceeds the maximum size of 5 MB. |
-| `errorImportVersion` | Unsupported workflow definition version. Expected 1.0 or 1.1. |
+| `errorImportVersion` | Unsupported workflow definition version. Expected 1.0. |
 | `errorDestroyed` | The Workflow Designer has been destroyed. |
 | `errorNoHandler` | No handler is bound to the {0} event. |
 | `errorHandlerTimeout` | The {0} handler did not call complete() or fail() within {1} ms. |
@@ -140,8 +140,6 @@ The following table lists all 474 localization keys and their default English te
 | `errorWebhookIdsRequired` | workflowId and triggerId are required. |
 | `errorWebhookWorkflowMismatch` | Webhook workflow '{0}' does not match the loaded workflow. |
 | `errorWebhookTriggerNotFound` | Webhook Trigger '{0}' was not found. |
-| `errorWebhookMethod` | Webhook Trigger '{0}' expects {1}, received {2}. |
-| `errorWebhookPath` | Webhook Trigger '{0}' does not listen on path '{1}'. |
 | `errorWebhookAuth` | Webhook Trigger '{0}' requires {1} authentication; set message.authenticated after verifying the request. |
 | `errorAIAssistDisabled` | AI Assist is disabled. |
 | `errorAIAssistCredential` | The AI Assist credential could not be resolved. Handle the credentialRequested event, or set executionSettings.credentialMode to 'Inline' for development. |

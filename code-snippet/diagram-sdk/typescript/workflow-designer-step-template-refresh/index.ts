@@ -5,11 +5,11 @@ type WorkflowInput = Parameters<WorkflowDesigner['importWorkflow']>[0];
 let selectedStepId: string = '';
 
 const workflowDefinition: WorkflowInput = {
-    schemaVersion: '1.1', id: 'template-workflow', name: 'Step template',
+    schemaVersion: '1.0', id: 'template-workflow', name: 'Step template',
     workflowSteps: [
-        { id: 'start', stepType: 'ManualTrigger', name: 'Start', position: { x: 100, y: 200 } },
-        { id: 'wait', stepType: 'Delay', name: 'Wait', position: { x: 380, y: 200 }, props: { delayType: 'Fixed', duration: 1, timeUnit: 'Seconds' } },
-        { id: 'end', stepType: 'End', name: 'End', position: { x: 660, y: 200 } }
+        { id: 'start', stepType: 'ManualTrigger', label: 'Start', position: { x: 100, y: 200 } },
+        { id: 'wait', stepType: 'Delay', label: 'Wait', position: { x: 380, y: 200 }, props: { delayType: 'Fixed', duration: 1, timeUnit: 'Seconds' } },
+        { id: 'end', stepType: 'End', label: 'End', position: { x: 660, y: 200 } }
     ],
     workflowConnections: [
         { id: 'c1', sourceStepId: 'start', targetStepId: 'wait' },
@@ -20,7 +20,7 @@ const workflowDefinition: WorkflowInput = {
 function stepTemplate(args: WorkflowStepTemplateArgs): HTMLElement {
     const card: HTMLElement = document.createElement('div');
     card.className = 'step-card' + (args.step.id === selectedStepId ? ' is-selected' : '');
-    card.textContent = args.step.name;
+    card.textContent = args.step.label;
     return card;
 }
 

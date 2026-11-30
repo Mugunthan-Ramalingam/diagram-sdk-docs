@@ -1,9 +1,9 @@
 var workflowDefinition = {
-    schemaVersion: '1.1', id: 'template-workflow', name: 'Step template',
+    schemaVersion: '1.0', id: 'template-workflow', name: 'Step template',
     workflowSteps: [
-        { id: 'start', stepType: 'ManualTrigger', name: 'Start', position: { x: 100, y: 200 } },
-        { id: 'wait', stepType: 'Delay', name: 'Wait', position: { x: 380, y: 200 }, props: { delayType: 'Fixed', duration: 1, timeUnit: 'Seconds' } },
-        { id: 'end', stepType: 'End', name: 'End', position: { x: 660, y: 200 } }
+        { id: 'start', stepType: 'ManualTrigger', label: 'Start', position: { x: 100, y: 200 } },
+        { id: 'wait', stepType: 'Delay', label: 'Wait', position: { x: 380, y: 200 }, props: { delayType: 'Fixed', duration: 1, timeUnit: 'Seconds' } },
+        { id: 'end', stepType: 'End', label: 'End', position: { x: 660, y: 200 } }
     ],
     workflowConnections: [
         { id: 'c1', sourceStepId: 'start', targetStepId: 'wait' },
@@ -17,7 +17,7 @@ function stepTemplate(args) {
     var card = document.createElement('div');
     card.className = 'step-card step-' + args.state;
     var title = document.createElement('strong');
-    title.textContent = args.step.name; // textContent keeps user-entered names safe
+    title.textContent = args.step.label; // textContent keeps user-entered labels safe
     var type = document.createElement('span');
     type.textContent = args.step.stepType;
     var status = document.createElement('small');

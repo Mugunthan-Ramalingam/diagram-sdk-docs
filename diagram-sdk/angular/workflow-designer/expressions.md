@@ -48,7 +48,7 @@ The following Notify step reads data from an earlier step, from a Set Variable s
 {% highlight ts tabtitle="app.component.ts" %}
 {% raw %}
 const notifyStep = {
-    id: 'notify', stepType: 'Notify', name: 'Notify customer',
+    id: 'notify', stepType: 'Notify', label: 'Notify customer',
     props: {
         channel: 'Email',
         to: '{{$.nodes["getCustomer"].response.body.email}}',

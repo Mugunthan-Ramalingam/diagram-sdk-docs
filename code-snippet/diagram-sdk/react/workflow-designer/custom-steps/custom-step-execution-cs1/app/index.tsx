@@ -8,11 +8,11 @@ type WorkflowInput = Parameters<WorkflowDesignerComponent['importWorkflow']>[0];
 type WorkflowProps = React.ComponentProps<typeof WorkflowDesignerComponent>;
 
 const workflowDefinition: WorkflowInput = {
-    schemaVersion: '1.1', id: 'credit-workflow', name: 'Credit check',
+    schemaVersion: '1.0', id: 'credit-workflow', name: 'Credit check',
     workflowSteps: [
-        { id: 'start', stepType: 'ManualTrigger', name: 'Start', position: { x: 120, y: 200 } },
-        { id: 'credit', stepType: 'Custom', customStepId: 'check-credit-score', name: 'Check Credit Score', position: { x: 380, y: 200 }, props: { applicant: 'Jane Doe', bureau: 'experian', minimumScore: 650 } },
-        { id: 'end', stepType: 'End', name: 'End', position: { x: 640, y: 200 } }
+        { id: 'start', stepType: 'ManualTrigger', label: 'Start', position: { x: 120, y: 200 } },
+        { id: 'credit', stepType: 'Custom', customStepId: 'check-credit-score', label: 'Check Credit Score', position: { x: 380, y: 200 }, props: { applicant: 'Jane Doe', bureau: 'experian', minimumScore: 650 } },
+        { id: 'end', stepType: 'End', label: 'End', position: { x: 640, y: 200 } }
     ],
     workflowConnections: [
         { id: 'c1', sourceStepId: 'start', targetStepId: 'credit' },

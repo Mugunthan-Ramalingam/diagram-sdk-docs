@@ -3,11 +3,11 @@ import * as ReactDOM from 'react-dom/client';
 import { WorkflowDesignerComponent } from '@syncfusion/ej2-react-workflow-designer';
 
 const workflowDefinition = {
-    schemaVersion: '1.1', id: 'execution-workflow', name: 'Run workflow',
+    schemaVersion: '1.0', id: 'execution-workflow', name: 'Run workflow',
     workflowSteps: [
-        { id: 'start', stepType: 'ManualTrigger', name: 'Start', position: { x: 120, y: 200 } },
-        { id: 'delay', stepType: 'Delay', name: 'Wait', position: { x: 380, y: 200 }, props: { delayType: 'Fixed', duration: 1, timeUnit: 'Seconds' } },
-        { id: 'end', stepType: 'End', name: 'End', position: { x: 640, y: 200 } }
+        { id: 'start', stepType: 'ManualTrigger', label: 'Start', position: { x: 120, y: 200 } },
+        { id: 'delay', stepType: 'Delay', label: 'Wait', position: { x: 380, y: 200 }, props: { delayType: 'Fixed', duration: 1, timeUnit: 'Seconds' } },
+        { id: 'end', stepType: 'End', label: 'End', position: { x: 640, y: 200 } }
     ],
     workflowConnections: [
         { id: 'c1', sourceStepId: 'start', targetStepId: 'delay' },

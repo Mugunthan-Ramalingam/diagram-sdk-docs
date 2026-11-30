@@ -54,9 +54,7 @@ Handle the `customExecutionRequested` event to perform the work of Custom steps.
 
 | Property | Description |
 |---|---|
-| `step` | Specifies the Custom step that's running. For a step created from a custom step definition, `step.customStepId` identifies the definition and `step.props` holds the field values. |
-| `actionType` | Specifies the `actionType` setting of a built-in Custom step, which identifies the action to perform. |
-| `input` | Specifies the `input` setting of a built-in Custom step, with expressions already resolved. |
+| `step` | Specifies the Custom step that's running. `step.customStepId` identifies a custom step definition, and `step.props` contains the configured values with expressions already resolved. |
 | `stepResults` | Lists the results of the steps that ran so far, in run order. |
 | `previousStep` | Specifies the result of the step that ran just before, if any. |
 

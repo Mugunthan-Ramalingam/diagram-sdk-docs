@@ -50,11 +50,10 @@ Each field (`WorkflowCustomFieldDefinition`) defines one setting of the custom s
 | `defaultValue` | `any` | `null` | Specifies the value of the field when a step is created. |
 | `required` | `boolean` | `false` | Specifies whether the user must provide a value. |
 | `disabled` | `boolean` | `false` | Specifies whether the field is disabled. A disabled field is dimmed and can't be focused or changed. |
-| `readOnly` | `boolean` | `false` | Specifies whether the field is read-only, so its value is shown but can't be changed. |
 | `placeholder` | `string` | `''` | Specifies the hint text shown when the field is empty. |
 | `description` | `string` | `''` | Specifies help text shown with the field, for example the expected format. |
-| `options` | `WorkflowCustomFieldOption[]` | `[]` | Specifies the choices of a `DropDownList`, `MultiSelect`, or `RadioButton` field, each with a `text` and a `value`. |
-| `validation` | `WorkflowCustomFieldValidation` | `{}` | Specifies validation rules: `minLength` and `maxLength` for text, `min` and `max` for numbers, and a regular expression `pattern`. |
+| `options` | `WorkflowCustomFieldOption[]` | `[]` | Specifies the choices of a `DropDownList` or `RadioButton` field, each with a `text` and a `value`. |
+| `validation` | `WorkflowCustomFieldValidation` | `{}` | Specifies validation rules: `minLength` and `maxLength` for text, `min` and `max` for numbers, and a regular expression `regex`. |
 
 The following field types are supported.
 
@@ -64,13 +63,12 @@ The following field types are supported.
 | `'TextArea'` | A multiline text input, suited to longer text such as a message. |
 | `'NumericTextBox'` | A numeric input with optional `min` and `max` limits. |
 | `'DropDownList'` | A list from which the user selects one option. |
-| `'MultiSelect'` | A list from which the user selects several options. |
 | `'DatePicker'` | A date input. |
 | `'DateTimePicker'` | A date and time input. |
 | `'CheckBox'` | A check box for a `true` or `false` value. |
 | `'RadioButton'` | A group of radio buttons from which the user selects one option. |
 
-N> The `validation` rules are checked in the property panel while the user edits a field, and the field shows a message when its value is invalid. They aren't checked by the `validateWorkflow` method, so validate the values in your `customExecutionRequested` handler as well.
+N> The `validation` rules are checked in the property panel and by the `validateWorkflow` method. Invalid custom field values also prevent the step from running.
 
 ## Run a custom step
 
@@ -86,11 +84,10 @@ When a step created from a definition runs, the Workflow Designer triggers the `
 {% endtabs %}
 {% previewsample "https://help.syncfusion.com/code-snippet/diagram-sdk/vue/workflow-designer/custom-steps/custom-step-execution-cs1" %}
 
-N> `args.step.props` contains the field values as they are saved in the workflow. Expressions in these values, such as <code>&#123;&#123;$.previousStep.response.name&#125;&#125;</code>, aren't resolved before the event. To pass resolved data to your handler, use a built-in `Custom` step, whose `input` setting is resolved and provided in `args.input`. See [Custom steps in host integration](./host-integration#custom-steps).
+N> `args.step.props` contains the configured field values with expressions resolved before the event is raised.
 
 ## Limitations
 
-* **Missing definitions:** When a workflow contains a step whose `customStepId` has no matching definition, the step is still displayed and its values are kept, but they can't be edited until the definition is available again. Keep every definition that saved workflows use in the `custom` array.
 * **Sensitive values:** Field values are saved and exported as entered. Don't use custom step fields for secrets such as tokens; resolve secrets in your handler instead.
 
 ## See also

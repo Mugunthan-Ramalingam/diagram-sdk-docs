@@ -20,10 +20,10 @@ The following properties are common to every step.
 |---|---|---|
 | `id` | `string` | Specifies the unique identifier of the step. Connections and expressions refer to the step by this value. See [Identifier rules](#identifier-rules). |
 | `stepType` | `WorkflowStepType` | Specifies what the step does, such as `'ApiRequest'` or `'Condition'`. Defaults to `'ManualTrigger'`. |
-| `name` | `string` | Specifies the display name shown on the canvas, in the execution log, and in the variable picker. |
+| `label` | `string` | Specifies the display label shown on the canvas, in the execution log, and in the variable picker. |
 | `props` | `object` | Specifies the settings of the step. The available settings depend on `stepType` and are described in the sections below. Values must be JSON-safe. |
 | `customStepId` | `string` | Specifies the custom step definition that the step was created from. It's set only on steps created from [custom step definitions](./custom-steps). |
-| `customProps` | `object` | Specifies application data that is saved with the step but isn't used by the designer, such as an owner or an internal reference. |
+| `customProps` | `object` | Specifies optional JSON-safe metadata that the designer preserves with the step, such as an owner or an internal reference. The designer also uses this bag for simulation-only Formatter output, which is removed when the workflow is persisted. |
 | `position` | `WorkflowPosition` | Specifies the `x` and `y` position of the step on the canvas. |
 
 String settings in `props` accept [expressions](./expressions), such as <code>&#123;&#123;$.previousStep.response.body.id&#125;&#125;</code>, which read data produced by earlier steps.
@@ -258,7 +258,7 @@ The `End` step ends the current path of the workflow and has no output ports. Th
 
 ## Custom
 
-The `Custom` step hands its work to your application through the `customExecutionRequested` event, for example to create a record in an internal system. The `actionType` setting identifies the action, and `input` holds the data that the action needs. To offer custom steps with their own fields in the step collection, see [Custom steps](./custom-steps).
+The `Custom` step hands its work to your application through the `customExecutionRequested` event, for example to create a record in an internal system. The step's configured values are available in `args.step.props`, with expressions already resolved. To offer custom steps with their own fields in the step collection, see [Custom steps](./custom-steps).
 
 ## Condition rules
 

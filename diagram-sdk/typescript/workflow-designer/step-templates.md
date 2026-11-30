@@ -17,16 +17,16 @@ A step template replaces the built-in content of every workflow step with your o
 Set the `workflowStepTemplate` property to one of the following values:
 
 * **A function** that receives the template arguments and returns an HTML string or an `HTMLElement`. Use a function when the content depends on the step type, its settings, or its execution state.
-* **An HTML string.** A string can include the `${step.name}` and `${state}` expressions, which are replaced with the step name and its execution state.
+* **An HTML string.** A string can include the `${step.label}` and `${state}` expressions, which are replaced with the step label and its execution state.
 
 The function receives a `WorkflowStepTemplateArgs` object with the following properties.
 
 | Property | Type | Description |
 |---|---|---|
-| `step` | `WorkflowStep` | Specifies the step being rendered, with its latest `name`, `props`, `customProps`, size, and appearance. |
+| `step` | `WorkflowStep` | Specifies the step being rendered, with its latest `label`, `props`, `customProps`, size, and appearance. |
 | `state` | `WorkflowStepState` | Specifies the execution state of the step: `'idle'` before it runs, `'running'` while it runs, and `'completed'` or `'failed'` after it runs. |
 
-The following example shows the step name, its type, and a status line that changes as the workflow runs.
+The following example shows the step label, its type, and a status line that changes as the workflow runs.
 
 {% tabs %}
 {% highlight ts tabtitle="index.ts" %}
@@ -43,7 +43,7 @@ The following example shows the step name, its type, and a status line that chan
 
 The template content fills the step node. Style it with your own CSS classes, and set the step size with [`stepDefaults`](./appearance#step-defaults) so that the content fits.
 
-N> Build the content with `textContent`, or escape values before you insert them into an HTML string. Step names and settings are entered by users and can contain HTML.
+N> Build the content with `textContent`, or escape values before you insert them into an HTML string. Step labels and settings are entered by users and can contain HTML.
 
 ## Refresh the template
 
