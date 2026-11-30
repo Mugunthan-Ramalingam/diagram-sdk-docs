@@ -6,11 +6,11 @@ import type { WorkflowNotifyRequestedEventArgs, WorkflowImportError } from '@syn
 type WorkflowInput = Parameters<WorkflowDesignerComponent['importWorkflow']>[0];
 
 const workflowDefinition: WorkflowInput = {
-    schemaVersion: '1.1', id: 'notify-workflow', name: 'Notify customer',
+    schemaVersion: '1.0', id: 'notify-workflow', name: 'Notify customer',
     workflowSteps: [
-        { id: 'start', stepType: 'ManualTrigger', name: 'Start', position: { x: 120, y: 200 } },
-        { id: 'notify', stepType: 'Notify', name: 'Notify customer', position: { x: 380, y: 200 }, props: { channel: 'Email', to: 'customer@example.com', subject: 'Order update', message: 'Your order has shipped.' } },
-        { id: 'end', stepType: 'End', name: 'End', position: { x: 640, y: 200 } }
+        { id: 'start', stepType: 'ManualTrigger', label: 'Start', position: { x: 120, y: 200 } },
+        { id: 'notify', stepType: 'Notify', label: 'Notify customer', position: { x: 380, y: 200 }, props: { channel: 'Email', to: 'customer@example.com', subject: 'Order update', message: 'Your order has shipped.' } },
+        { id: 'end', stepType: 'End', label: 'End', position: { x: 640, y: 200 } }
     ],
     workflowConnections: [
         { id: 'c1', sourceStepId: 'start', targetStepId: 'notify' },
