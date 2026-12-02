@@ -1,6 +1,6 @@
 import { WorkflowDesigner, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
-type WorkflowInput = Parameters<WorkflowDesigner['importWorkflow']>[0];
+type WorkflowInput = Parameters<WorkflowDesigner['loadWorkflow']>[0];
 
 const paidExpression: string = '{' + '{$.previousStep.response.body.paid}' + '}';
 
@@ -39,6 +39,6 @@ const designer: WorkflowDesigner = new WorkflowDesigner({
     height: '640px'
 });
 designer.appendTo('#workflowDesigner');
-designer.importWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
+designer.loadWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
     console.error(error.code, error.message);
 });

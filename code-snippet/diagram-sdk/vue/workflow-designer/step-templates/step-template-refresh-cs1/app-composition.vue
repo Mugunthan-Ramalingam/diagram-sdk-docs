@@ -4,8 +4,8 @@
             id="workflow"
             width="100%"
             height="600px"
-            :workflowStepTemplate="stepTemplate"
-            :stepDefaults="applyStepDefaults"
+            :stepTemplate="stepTemplate"
+            :getStepDefaults="applyStepDefaults"
             :selectionChanged="onSelectionChanged"
             :created="onCreated"></ejs-workflowdesigner>
     </div>
@@ -34,7 +34,7 @@ const workflow = ref(null);
 
 function onCreated() {
     const designer = workflow.value.ej2Instances;
-    designer.importWorkflow(workflowDefinition).catch((error) => {
+    designer.loadWorkflow(workflowDefinition).catch((error) => {
         console.error(error.code, error.message);
     });
 }
@@ -56,10 +56,10 @@ function onSelectionChanged(args) {
     const previous = selectedStepId;
     selectedStepId = args.selectedItem && args.selectedItem.stepType ? args.selectedItem.id : '';
     if (previous) {
-        designer.refreshWorkflowStepTemplate(previous);
+        designer.refreshStepTemplate(previous);
     }
     if (selectedStepId) {
-        designer.refreshWorkflowStepTemplate(selectedStepId);
+        designer.refreshStepTemplate(selectedStepId);
     }
 }
 </script>

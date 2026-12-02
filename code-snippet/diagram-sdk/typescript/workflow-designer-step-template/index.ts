@@ -1,6 +1,6 @@
 import { WorkflowDesigner, WorkflowStepTemplateArgs, WorkflowStep, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
-type WorkflowInput = Parameters<WorkflowDesigner['importWorkflow']>[0];
+type WorkflowInput = Parameters<WorkflowDesigner['loadWorkflow']>[0];
 
 const workflowDefinition: WorkflowInput = {
     schemaVersion: '1.0', id: 'template-workflow', name: 'Step template',
@@ -17,10 +17,10 @@ const workflowDefinition: WorkflowInput = {
 
 function stepTemplate(args: WorkflowStepTemplateArgs): HTMLElement {
     const statusText: { [state: string]: string } = {
-        idle: 'Not run yet', running: 'Running', completed: 'Completed', failed: 'Failed'
+        Idle: 'Not run yet', Running: 'Running', Completed: 'Completed', Failed: 'Failed'
     };
     const card: HTMLElement = document.createElement('div');
-    card.className = 'step-card step-' + args.state;
+    card.className = 'step-card step-' + args.state.toLowerCase();
     const title: HTMLElement = document.createElement('strong');
     title.textContent = args.step.label;      // textContent keeps user-entered labels safe
     const type: HTMLElement = document.createElement('span');
@@ -38,17 +38,17 @@ function applyStepDefaults(step: WorkflowStep): WorkflowStep {
 }
 
 function runWorkflow(): void {
-    designer.runExecution();
+    designer.runWorkflow();
 }
 
 const designer: WorkflowDesigner = new WorkflowDesigner({
     width: '100%',
     height: '600px',
-    workflowStepTemplate: stepTemplate,
-    stepDefaults: applyStepDefaults
+    stepTemplate: stepTemplate,
+    getStepDefaults: applyStepDefaults
 });
 designer.appendTo('#workflowDesigner');
-designer.importWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
+designer.loadWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
     console.error(error.code, error.message);
 });
 document.getElementById('runWorkflow')!.addEventListener('click', runWorkflow);

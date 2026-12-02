@@ -1,9 +1,9 @@
 import * as React from 'react';
 import * as ReactDOM from 'react-dom/client';
 import { WorkflowDesignerComponent } from '@syncfusion/ej2-react-workflow-designer';
-import type { WorkflowCustomExecutionRequestedEventArgs, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
+import type { WorkflowCustomStepRequestedEventArgs, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
-type WorkflowInput = Parameters<WorkflowDesignerComponent['importWorkflow']>[0];
+type WorkflowInput = Parameters<WorkflowDesignerComponent['loadWorkflow']>[0];
 
 type WorkflowProps = React.ComponentProps<typeof WorkflowDesignerComponent>;
 
@@ -20,12 +20,12 @@ const workflowDefinition: WorkflowInput = {
     ]
 };
 
-const stepCollectionSettings: WorkflowProps['stepCollectionSettings'] = {
-    custom: [{
+const stepPaletteSettings: WorkflowProps['stepPaletteSettings'] = {
+    customSteps: [{
         id: 'check-credit-score',
-        name: 'Check Credit Score',
+        label: 'Check Credit Score',
         description: 'Looks up the credit score of an applicant.',
-        iconCss: 'e-icons e-check',
+        appearance: { iconCss: 'e-icons e-check' },
         fields: [
             { key: 'applicant', label: 'Applicant', type: 'TextBox', required: true },
             { key: 'bureau', label: 'Credit bureau', type: 'DropDownList', defaultValue: 'experian',
@@ -40,12 +40,12 @@ function App() {
     const workflowInstance = React.useRef<WorkflowDesignerComponent>(null);
 
     React.useEffect(() => {
-        workflowInstance.current?.importWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
+        workflowInstance.current?.loadWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
             console.error(error.code, error.message);
         });
     }, []);
 
-    function onCustomExecutionRequested(args: WorkflowCustomExecutionRequestedEventArgs): void {
+    function onCustomStepRequested(args: WorkflowCustomStepRequestedEventArgs): void {
         if (args.step.customStepId !== 'check-credit-score') {
             args.fail(new Error('Unknown custom step: ' + args.step.customStepId));
             return;
@@ -64,7 +64,7 @@ function App() {
             return;
         }
 
-        designer.runExecution();
+        designer.runWorkflow();
     }
 
     return (
@@ -75,8 +75,8 @@ function App() {
                 ref={workflowInstance}
                 width="100%"
                 height="600px"
-                stepCollectionSettings={stepCollectionSettings}
-                customExecutionRequested={onCustomExecutionRequested}
+                stepPaletteSettings={stepPaletteSettings}
+                customStepRequested={onCustomStepRequested}
             />
         </>
     );

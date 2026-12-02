@@ -19,12 +19,12 @@ function App() {
     const workflowInstance = React.useRef(null);
 
     React.useEffect(() => {
-        workflowInstance.current?.importWorkflow(workflowDefinition).catch((error) => {
+        workflowInstance.current?.loadWorkflow(workflowDefinition).catch((error) => {
             console.error(error.code, error.message);
         });
     }, []);
 
-    function onCustomExecutionRequested(args) {
+    function onCustomStepRequested(args) {
         const props = args.step.props;
         if (props.actionType !== 'createInvoice') {
             args.fail(new Error('Unsupported action: ' + props.actionType));
@@ -39,7 +39,7 @@ function App() {
         if (!designer) {
             return;
         }
-        designer.runExecution();
+        designer.runWorkflow();
     }
 
     return (
@@ -50,7 +50,7 @@ function App() {
                 ref={workflowInstance}
                 width="100%"
                 height="600px"
-                customExecutionRequested={onCustomExecutionRequested}
+                customStepRequested={onCustomStepRequested}
             />
         </>
     );

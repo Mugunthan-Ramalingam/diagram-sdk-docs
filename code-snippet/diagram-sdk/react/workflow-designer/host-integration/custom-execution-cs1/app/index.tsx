@@ -1,9 +1,9 @@
 import * as React from 'react';
 import * as ReactDOM from 'react-dom/client';
 import { WorkflowDesignerComponent } from '@syncfusion/ej2-react-workflow-designer';
-import type { WorkflowCustomExecutionRequestedEventArgs, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
+import type { WorkflowCustomStepRequestedEventArgs, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
-type WorkflowInput = Parameters<WorkflowDesignerComponent['importWorkflow']>[0];
+type WorkflowInput = Parameters<WorkflowDesignerComponent['loadWorkflow']>[0];
 
 const workflowDefinition: WorkflowInput = {
     schemaVersion: '1.0', id: 'custom-workflow', name: 'Custom execution',
@@ -22,12 +22,12 @@ function App() {
     const workflowInstance = React.useRef<WorkflowDesignerComponent>(null);
 
     React.useEffect(() => {
-        workflowInstance.current?.importWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
+        workflowInstance.current?.loadWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
             console.error(error.code, error.message);
         });
     }, []);
 
-    function onCustomExecutionRequested(args: WorkflowCustomExecutionRequestedEventArgs): void {
+    function onCustomStepRequested(args: WorkflowCustomStepRequestedEventArgs): void {
         const props = args.step.props as { actionType: string; input: { orderId: string } };
         if (props.actionType !== 'createInvoice') {
             args.fail(new Error('Unsupported action: ' + props.actionType));
@@ -43,7 +43,7 @@ function App() {
             return;
         }
 
-        designer.runExecution();
+        designer.runWorkflow();
     }
 
     return (
@@ -54,7 +54,7 @@ function App() {
                 ref={workflowInstance}
                 width="100%"
                 height="600px"
-                customExecutionRequested={onCustomExecutionRequested}
+                customStepRequested={onCustomStepRequested}
             />
         </>
     );

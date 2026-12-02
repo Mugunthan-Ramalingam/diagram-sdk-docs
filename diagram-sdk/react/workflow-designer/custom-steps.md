@@ -10,11 +10,11 @@ domainurl: https://help.syncfusion.com/diagram-sdk
 
 # Custom Steps in React Workflow Designer
 
-Custom steps add application-specific work to the step collection, such as checking a credit score or creating a record in an internal system. Each custom step definition has its own name, icon, and fields, so users configure it in the property panel like a built-in step. When a custom step runs, the Workflow Designer triggers the `customExecutionRequested` event, and your application performs the work and returns the result.
+Custom steps add application-specific work to the step palette, such as checking a credit score or creating a record in an internal system. Each custom step definition has its own label, icon, and fields, so users configure it in the property panel like a built-in step. When a custom step runs, the Workflow Designer triggers the `customStepRequested` event, and your application performs the work and returns the result.
 
 ## Define a custom step
 
-Add custom step definitions to the `custom` property of `stepCollectionSettings`. Each definition appears in the **Custom** category of the step collection. The category is hidden when no definition is provided.
+Add custom step definitions to the `customSteps` property of `stepPaletteSettings`. Each definition appears in the **Custom** category of the step palette. The category is hidden when no definition is provided.
 
 {% tabs %}
 {% highlight js tabtitle="index.jsx" %}
@@ -30,13 +30,12 @@ A custom step definition (`WorkflowCustomStepDefinition`) has the following prop
 
 | Property | Type | Default | Description |
 |---|---|---|---|
-| `id` | `string` | `''` | Specifies the stable identifier of the definition. It must be unique within `custom`, and it's stored in the `customStepId` of every step created from the definition, so don't change it after workflows are saved. |
-| `name` | `string` | `''` | Specifies the name shown in the step collection and used as the default name of new steps. |
-| `description` | `string` | `''` | Specifies a short description of the step, shown as its tooltip in the step collection to help users choose the right step. |
-| `iconCss` | `string` | `''` | Specifies the CSS class of the icon displayed for the step, such as a Syncfusion icon class. |
+| `id` | `string` | `''` | Specifies the stable identifier of the definition. It must be unique within `customSteps`, and it's stored in the `customStepId` of every step created from the definition, so don't change it after workflows are saved. |
+| `label` | `string` | `''` | Specifies the label shown in the step palette and used as the default label of new steps. |
+| `description` | `string` | `''` | Specifies a short description of the step, shown as its tooltip in the step palette to help users choose the right step. |
 | `fields` | `WorkflowCustomFieldDefinition[]` | `[]` | Specifies the fields that users fill in the property panel. |
 | `size` | `WorkflowSize` | `{}` | Specifies the `width` and `height` of new steps. When not set, the default step size is used. |
-| `appearance` | `WorkflowStepAppearance` | `{}` | Specifies the colors and icon of new steps, so custom steps stand out from built-in steps. See [Appearance properties](./appearance#appearance-properties). |
+| `appearance` | `WorkflowStepAppearance` | `{}` | Specifies the colors and icon of new steps, so custom steps stand out from built-in steps. Set `appearance.iconCss` to the CSS class of the icon, such as a Syncfusion icon class. The icon is shown in the step palette and on new steps. See [Appearance properties](./appearance#appearance-properties). |
 
 ## Fields
 
@@ -72,7 +71,7 @@ N> The `validation` rules are checked in the property panel and by the `validate
 
 ## Run a custom step
 
-When a step created from a definition runs, the Workflow Designer triggers the `customExecutionRequested` event. Identify the definition with `args.step.customStepId`, read the field values from `args.step.props`, and then call `args.complete` with the result or `args.fail` with an error. The value passed to `complete` becomes the response of the step, so later steps can read it with expressions.
+When a step created from a definition runs, the Workflow Designer triggers the `customStepRequested` event. Identify the definition with `args.step.customStepId`, read the field values from `args.step.props`, and then call `args.complete` with the result or `args.fail` with an error. The value passed to `complete` becomes the response of the step, so later steps can read it with expressions.
 
 {% tabs %}
 {% highlight js tabtitle="index.jsx" %}

@@ -13,7 +13,7 @@ var workflowDefinition = {
         { id: 'c2', sourceStepId: 'credit', targetStepId: 'end' }
     ]
 };
-function onCustomExecutionRequested(args) {
+function onCustomStepRequested(args) {
     if (args.step.customStepId !== 'check-credit-score') {
         args.fail(new Error('Unknown custom step: ' + args.step.customStepId));
         return;
@@ -26,17 +26,17 @@ function onCustomExecutionRequested(args) {
         .catch(function (error) { return args.fail(error); });
 }
 function runWorkflow() {
-    designer.runExecution();
+    designer.runWorkflow();
 }
 var designer = new ej2_workflow_designer_1.WorkflowDesigner({
     width: '100%',
     height: '600px',
-    stepCollectionSettings: {
-        custom: [{
+    stepPaletteSettings: {
+        customSteps: [{
                 id: 'check-credit-score',
-                name: 'Check Credit Score',
+                label: 'Check Credit Score',
                 description: 'Looks up the credit score of an applicant.',
-                iconCss: 'e-icons e-check',
+                appearance: { iconCss: 'e-icons e-check' },
                 fields: [
                     { key: 'applicant', label: 'Applicant', type: 'TextBox', required: true },
                     { key: 'bureau', label: 'Credit bureau', type: 'DropDownList', defaultValue: 'experian',
@@ -46,10 +46,10 @@ var designer = new ej2_workflow_designer_1.WorkflowDesigner({
                 ]
             }]
     },
-    customExecutionRequested: onCustomExecutionRequested
+    customStepRequested: onCustomStepRequested
 });
 designer.appendTo('#workflowDesigner');
-designer.importWorkflow(workflowDefinition).catch(function (error) {
+designer.loadWorkflow(workflowDefinition).catch(function (error) {
     console.error(error.code, error.message);
 });
 document.getElementById('runWorkflow').addEventListener('click', runWorkflow);

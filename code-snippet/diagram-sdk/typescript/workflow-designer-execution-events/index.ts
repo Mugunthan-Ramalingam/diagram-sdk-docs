@@ -1,6 +1,6 @@
 import { WorkflowDesigner, WorkflowExecutionStepFailedEventArgs, WorkflowExecutionCompletedEventArgs, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
-type WorkflowInput = Parameters<WorkflowDesigner['importWorkflow']>[0];
+type WorkflowInput = Parameters<WorkflowDesigner['loadWorkflow']>[0];
 
 const workflowDefinition: WorkflowInput = {
     schemaVersion: '1.0', id: 'execution-workflow', name: 'Run workflow',
@@ -16,7 +16,7 @@ const workflowDefinition: WorkflowInput = {
 };
 
 function runWorkflow(): void {
-    designer.runExecution();
+    designer.runWorkflow();
 }
 
 function onExecutionStepFailed(args: WorkflowExecutionStepFailedEventArgs): void {
@@ -37,7 +37,7 @@ const designer: WorkflowDesigner = new WorkflowDesigner({
     executionCompleted: onExecutionCompleted
 });
 designer.appendTo('#workflowDesigner');
-designer.importWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
+designer.loadWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
     console.error(error.code, error.message);
 });
 document.getElementById('runWorkflow')!.addEventListener('click', runWorkflow);

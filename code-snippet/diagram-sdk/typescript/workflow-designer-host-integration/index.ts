@@ -1,6 +1,6 @@
-import { WorkflowDesigner, WorkflowCustomExecutionRequestedEventArgs, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
+import { WorkflowDesigner, WorkflowCustomStepRequestedEventArgs, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
-type WorkflowInput = Parameters<WorkflowDesigner['importWorkflow']>[0];
+type WorkflowInput = Parameters<WorkflowDesigner['loadWorkflow']>[0];
 
 const workflowDefinition: WorkflowInput = {
     schemaVersion: '1.0', id: 'custom-workflow', name: 'Custom execution',
@@ -15,7 +15,7 @@ const workflowDefinition: WorkflowInput = {
     ]
 };
 
-function onCustomExecutionRequested(args: WorkflowCustomExecutionRequestedEventArgs): void {
+function onCustomStepRequested(args: WorkflowCustomStepRequestedEventArgs): void {
     const props: { actionType: string; input: { orderId: string } } = args.step.props as {
         actionType: string;
         input: { orderId: string };
@@ -29,16 +29,16 @@ function onCustomExecutionRequested(args: WorkflowCustomExecutionRequestedEventA
 }
 
 function runWorkflow(): void {
-    designer.runExecution();
+    designer.runWorkflow();
 }
 
 const designer: WorkflowDesigner = new WorkflowDesigner({
     width: '100%',
     height: '600px',
-    customExecutionRequested: onCustomExecutionRequested
+    customStepRequested: onCustomStepRequested
 });
 designer.appendTo('#workflowDesigner');
-designer.importWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
+designer.loadWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
     console.error(error.code, error.message);
 });
 document.getElementById('runWorkflow')!.addEventListener('click', runWorkflow);

@@ -1,6 +1,6 @@
 import { WorkflowDesigner, WorkflowStepTemplateArgs, WorkflowStep, WorkflowSelectionChangedEventArgs, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
-type WorkflowInput = Parameters<WorkflowDesigner['importWorkflow']>[0];
+type WorkflowInput = Parameters<WorkflowDesigner['loadWorkflow']>[0];
 
 let selectedStepId: string = '';
 
@@ -32,18 +32,18 @@ function applyStepDefaults(step: WorkflowStep): WorkflowStep {
 function onSelectionChanged(args: WorkflowSelectionChangedEventArgs): void {
     const previous: string = selectedStepId;
     selectedStepId = args.selectedItem && (args.selectedItem as { stepType?: string }).stepType ? args.selectedItem.id : '';
-    if (previous) { designer.refreshWorkflowStepTemplate(previous); }
-    if (selectedStepId) { designer.refreshWorkflowStepTemplate(selectedStepId); }
+    if (previous) { designer.refreshStepTemplate(previous); }
+    if (selectedStepId) { designer.refreshStepTemplate(selectedStepId); }
 }
 
 const designer: WorkflowDesigner = new WorkflowDesigner({
     width: '100%',
     height: '600px',
-    workflowStepTemplate: stepTemplate,
-    stepDefaults: applyStepDefaults,
+    stepTemplate: stepTemplate,
+    getStepDefaults: applyStepDefaults,
     selectionChanged: onSelectionChanged
 });
 designer.appendTo('#workflowDesigner');
-designer.importWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
+designer.loadWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
     console.error(error.code, error.message);
 });

@@ -1,9 +1,9 @@
 import * as React from 'react';
 import * as ReactDOM from 'react-dom/client';
 import { WorkflowDesignerComponent } from '@syncfusion/ej2-react-workflow-designer';
-import type { WorkflowNotifyRequestedEventArgs, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
+import type { WorkflowNotificationRequestedEventArgs, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
-type WorkflowInput = Parameters<WorkflowDesignerComponent['importWorkflow']>[0];
+type WorkflowInput = Parameters<WorkflowDesignerComponent['loadWorkflow']>[0];
 
 const workflowDefinition: WorkflowInput = {
     schemaVersion: '1.0', id: 'notify-workflow', name: 'Notify customer',
@@ -22,12 +22,12 @@ function App() {
     const workflowInstance = React.useRef<WorkflowDesignerComponent>(null);
 
     React.useEffect(() => {
-        workflowInstance.current?.importWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
+        workflowInstance.current?.loadWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
             console.error(error.code, error.message);
         });
     }, []);
 
-    function onNotifyRequested(args: WorkflowNotifyRequestedEventArgs): void {
+    function onNotificationRequested(args: WorkflowNotificationRequestedEventArgs): void {
         // '/api/notify' stands for your application's notification endpoint.
         fetch('/api/notify', {
             method: 'POST',
@@ -52,7 +52,7 @@ function App() {
             return;
         }
 
-        designer.runExecution();
+        designer.runWorkflow();
     }
 
     return (
@@ -63,7 +63,7 @@ function App() {
                 ref={workflowInstance}
                 width="100%"
                 height="600px"
-                notifyRequested={onNotifyRequested}
+                notificationRequested={onNotificationRequested}
             />
         </>
     );

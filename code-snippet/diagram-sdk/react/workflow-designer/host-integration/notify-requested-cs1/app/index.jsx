@@ -19,12 +19,12 @@ function App() {
     const workflowInstance = React.useRef(null);
 
     React.useEffect(() => {
-        workflowInstance.current?.importWorkflow(workflowDefinition).catch((error) => {
+        workflowInstance.current?.loadWorkflow(workflowDefinition).catch((error) => {
             console.error(error.code, error.message);
         });
     }, []);
 
-    function onNotifyRequested(args) {
+    function onNotificationRequested(args) {
         // '/api/notify' stands for your application's notification endpoint.
         fetch('/api/notify', {
             method: 'POST',
@@ -48,7 +48,7 @@ function App() {
         if (!designer) {
             return;
         }
-        designer.runExecution();
+        designer.runWorkflow();
     }
 
     return (
@@ -59,7 +59,7 @@ function App() {
                 ref={workflowInstance}
                 width="100%"
                 height="600px"
-                notifyRequested={onNotifyRequested}
+                notificationRequested={onNotificationRequested}
             />
         </>
     );

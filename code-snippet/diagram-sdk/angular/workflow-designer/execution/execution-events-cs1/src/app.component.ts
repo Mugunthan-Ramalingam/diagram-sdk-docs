@@ -2,7 +2,7 @@ import { Component, ViewChild } from '@angular/core';
 import { WorkflowDesignerComponent, WorkflowDesignerModule } from '@syncfusion/ej2-angular-workflow-designer';
 import type { WorkflowExecutionStepFailedEventArgs, WorkflowExecutionCompletedEventArgs, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
-type WorkflowInput = Parameters<WorkflowDesignerComponent['importWorkflow']>[0];
+type WorkflowInput = Parameters<WorkflowDesignerComponent['loadWorkflow']>[0];
 
 @Component({
     imports: [WorkflowDesignerModule],
@@ -42,7 +42,7 @@ export class AppComponent {
             return;
         }
 
-        designer.importWorkflow(this.workflowDefinition).catch((error: WorkflowImportError) => {
+        designer.loadWorkflow(this.workflowDefinition).catch((error: WorkflowImportError) => {
             console.error(error.code, error.message);
         });
     }
@@ -53,7 +53,7 @@ export class AppComponent {
             return;
         }
 
-        designer.runExecution();
+        designer.runWorkflow();
     }
 
     public onExecutionStepFailed(args: WorkflowExecutionStepFailedEventArgs): void {

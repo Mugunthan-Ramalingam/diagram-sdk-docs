@@ -19,17 +19,17 @@ function App() {
     const workflowInstance = React.useRef(null);
 
     React.useEffect(() => {
-        workflowInstance.current?.importWorkflow(workflowDefinition).catch((error) => {
+        workflowInstance.current?.loadWorkflow(workflowDefinition).catch((error) => {
             console.error(error.code, error.message);
         });
     }, []);
 
     function stepTemplate(args) {
         const statusText = {
-            idle: 'Not run yet', running: 'Running', completed: 'Completed', failed: 'Failed'
+            Idle: 'Not run yet', Running: 'Running', Completed: 'Completed', Failed: 'Failed'
         };
         const card = document.createElement('div');
-        card.className = 'step-card step-' + args.state;
+        card.className = 'step-card step-' + args.state.toLowerCase();
         const title = document.createElement('strong');
         title.textContent = args.step.label; // textContent keeps user-entered labels safe
         const type = document.createElement('span');
@@ -51,7 +51,7 @@ function App() {
         if (!designer) {
             return;
         }
-        designer.runExecution();
+        designer.runWorkflow();
     }
 
     return (
@@ -62,8 +62,8 @@ function App() {
                 ref={workflowInstance}
                 width="100%"
                 height="600px"
-                workflowStepTemplate={stepTemplate}
-                stepDefaults={applyStepDefaults}
+                stepTemplate={stepTemplate}
+                getStepDefaults={applyStepDefaults}
             />
         </>
     );

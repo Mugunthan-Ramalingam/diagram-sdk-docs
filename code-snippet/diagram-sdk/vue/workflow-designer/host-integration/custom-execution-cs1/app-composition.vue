@@ -5,7 +5,7 @@
             id="workflow"
             width="100%"
             height="600px"
-            :customExecutionRequested="onCustomExecutionRequested"
+            :customStepRequested="onCustomStepRequested"
             :created="onCreated"></ejs-workflowdesigner>
     </div>
 </template>
@@ -31,12 +31,12 @@ const workflow = ref(null);
 
 function onCreated() {
     const designer = workflow.value.ej2Instances;
-    designer.importWorkflow(workflowDefinition).catch((error) => {
+    designer.loadWorkflow(workflowDefinition).catch((error) => {
         console.error(error.code, error.message);
     });
 }
 
-function onCustomExecutionRequested(args) {
+function onCustomStepRequested(args) {
     const props = args.step.props;
     if (props.actionType !== 'createInvoice') {
         args.fail(new Error('Unsupported action: ' + props.actionType));
@@ -48,7 +48,7 @@ function onCustomExecutionRequested(args) {
 
 function runWorkflow() {
     const designer = workflow.value.ej2Instances;
-    designer.runExecution();
+    designer.runWorkflow();
 }
 </script>
 

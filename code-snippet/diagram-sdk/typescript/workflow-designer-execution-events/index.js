@@ -14,7 +14,7 @@ var workflowDefinition = {
     ]
 };
 function runWorkflow() {
-    designer.runExecution();
+    designer.runWorkflow();
 }
 function onExecutionStepFailed(args) {
     console.warn(args.step.label, args.error.code, args.error.message);
@@ -32,7 +32,7 @@ var designer = new ej2_workflow_designer_1.WorkflowDesigner({
     executionCompleted: onExecutionCompleted
 });
 designer.appendTo('#workflowDesigner');
-designer.importWorkflow(workflowDefinition).catch(function (error) {
+designer.loadWorkflow(workflowDefinition).catch(function (error) {
     console.error(error.code, error.message);
 });
 document.getElementById('runWorkflow').addEventListener('click', runWorkflow);

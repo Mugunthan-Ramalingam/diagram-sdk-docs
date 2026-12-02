@@ -20,6 +20,6 @@ var designer = new ej2_workflow_designer_1.WorkflowDesigner({
     height: '600px'
 });
 designer.appendTo('#workflowDesigner');
-designer.importWorkflow(workflowDefinition).catch(function (error) {
+designer.loadWorkflow(workflowDefinition).catch(function (error) {
     console.error(error.code, error.message);
 });

@@ -3,7 +3,7 @@ import * as ReactDOM from 'react-dom/client';
 import { WorkflowDesignerComponent } from '@syncfusion/ej2-react-workflow-designer';
 import type { WorkflowStepTemplateArgs, WorkflowStep, WorkflowSelectionChangedEventArgs, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
-type WorkflowInput = Parameters<WorkflowDesignerComponent['importWorkflow']>[0];
+type WorkflowInput = Parameters<WorkflowDesignerComponent['loadWorkflow']>[0];
 
 let selectedStepId: string = '';
 
@@ -24,7 +24,7 @@ function App() {
     const workflowInstance = React.useRef<WorkflowDesignerComponent>(null);
 
     React.useEffect(() => {
-        workflowInstance.current?.importWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
+        workflowInstance.current?.loadWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
             console.error(error.code, error.message);
         });
     }, []);
@@ -49,8 +49,8 @@ function App() {
 
         const previous: string = selectedStepId;
         selectedStepId = args.selectedItem && (args.selectedItem as { stepType?: string }).stepType ? args.selectedItem.id : '';
-        if (previous) { designer.refreshWorkflowStepTemplate(previous); }
-        if (selectedStepId) { designer.refreshWorkflowStepTemplate(selectedStepId); }
+        if (previous) { designer.refreshStepTemplate(previous); }
+        if (selectedStepId) { designer.refreshStepTemplate(selectedStepId); }
     }
 
     return (
@@ -59,8 +59,8 @@ function App() {
             ref={workflowInstance}
             width="100%"
             height="600px"
-            workflowStepTemplate={stepTemplate}
-            stepDefaults={applyStepDefaults}
+            stepTemplate={stepTemplate}
+            getStepDefaults={applyStepDefaults}
             selectionChanged={onSelectionChanged}
         />
     );

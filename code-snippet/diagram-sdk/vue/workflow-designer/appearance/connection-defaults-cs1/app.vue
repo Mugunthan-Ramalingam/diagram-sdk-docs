@@ -4,7 +4,7 @@
             id="workflow"
             width="100%"
             height="600px"
-            :connectionDefaults="applyConnectionDefaults"
+            :getConnectionDefaults="applyConnectionDefaults"
             :created="onCreated"></ejs-workflowdesigner>
     </div>
 </template>
@@ -35,7 +35,7 @@ export default {
     methods: {
         onCreated: function () {
             const designer = this.$refs.workflow.ej2Instances;
-            designer.importWorkflow(workflowDefinition).catch((error) => {
+            designer.loadWorkflow(workflowDefinition).catch((error) => {
                 console.error(error.code, error.message);
             });
         },

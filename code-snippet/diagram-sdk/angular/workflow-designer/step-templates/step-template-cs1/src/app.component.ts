@@ -2,7 +2,7 @@ import { Component, ViewChild } from '@angular/core';
 import { WorkflowDesignerComponent, WorkflowDesignerModule } from '@syncfusion/ej2-angular-workflow-designer';
 import type { WorkflowStepTemplateArgs, WorkflowStep, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
-type WorkflowInput = Parameters<WorkflowDesignerComponent['importWorkflow']>[0];
+type WorkflowInput = Parameters<WorkflowDesignerComponent['loadWorkflow']>[0];
 
 @Component({
     imports: [WorkflowDesignerModule],
@@ -14,8 +14,8 @@ type WorkflowInput = Parameters<WorkflowDesignerComponent['importWorkflow']>[0];
             id="workflow"
             width="100%"
             height="600px"
-            [workflowStepTemplate]="stepTemplate"
-            [stepDefaults]="applyStepDefaults"
+            [stepTemplate]="stepTemplate"
+            [getStepDefaults]="applyStepDefaults"
             (created)="onCreated()"></ejs-workflowdesigner>
     `
 })
@@ -42,17 +42,17 @@ export class AppComponent {
             return;
         }
 
-        designer.importWorkflow(this.workflowDefinition).catch((error: WorkflowImportError) => {
+        designer.loadWorkflow(this.workflowDefinition).catch((error: WorkflowImportError) => {
             console.error(error.code, error.message);
         });
     }
 
     public stepTemplate = (args: WorkflowStepTemplateArgs): HTMLElement => {
         const statusText: { [state: string]: string } = {
-            idle: 'Not run yet', running: 'Running', completed: 'Completed', failed: 'Failed'
+            Idle: 'Not run yet', Running: 'Running', Completed: 'Completed', Failed: 'Failed'
         };
         const card: HTMLElement = document.createElement('div');
-        card.className = 'step-card step-' + args.state;
+        card.className = 'step-card step-' + args.state.toLowerCase();
         const title: HTMLElement = document.createElement('strong');
         title.textContent = args.step.label;      // textContent keeps user-entered labels safe
         const type: HTMLElement = document.createElement('span');
@@ -75,6 +75,6 @@ export class AppComponent {
             return;
         }
 
-        designer.runExecution();
+        designer.runWorkflow();
     }
 }
