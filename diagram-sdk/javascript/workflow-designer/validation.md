@@ -23,7 +23,7 @@ The `validateWorkflow` method validates the current workflow without running it 
 
 | Property | Description |
 |---|---|
-| `type` | Specifies the severity of the message: `'Error'`, `'Warning'`, or `'Info'`. |
+| `severity` | Specifies the severity of the message: `'Error'`, `'Warning'`, or `'Info'`. |
 | `code` | Specifies a stable code that identifies the problem, such as `'CYCLE'`. Use it to handle specific problems in code. |
 | `message` | Specifies the localized description of the problem, suitable for display. |
 | `stepId`, `connectionId`, `propertyPath` | Specify where the problem is: the affected step or connection and, for a setting, its path, such as `'props.url'`. |
@@ -63,6 +63,6 @@ The following table lists the codes that validation reports, grouped by the area
 
 ## Validation on import
 
-The `importWorkflow` method rejects a workflow that has a structural error, because such a workflow can't be displayed or run reliably. The promise rejects with a `WorkflowImportError` whose code is `IMPORT_INVALID_STRUCTURE`, and the `messages` property of the error lists the problems. The following codes count as structural errors: `ID_REQUIRED`, `ID_DUPLICATE`, `ID_INVALID`, `CONNECTION_ENDPOINT`, `CONNECTION_SELF`, `CONNECTION_DUPLICATE`, `SOURCE_PORT_INVALID`, `TARGET_PORT_INVALID`, `CYCLE`, `MERGE_TOPOLOGY`, and `TRIGGER_INCOMING`.
+The `loadWorkflow` method rejects a workflow that has a structural error, because such a workflow can't be displayed or run reliably. The promise rejects with a `WorkflowImportError` whose code is `IMPORT_INVALID_STRUCTURE`, and the `messages` property of the error lists the problems. The following codes count as structural errors: `ID_REQUIRED`, `ID_DUPLICATE`, `ID_INVALID`, `CONNECTION_ENDPOINT`, `CONNECTION_SELF`, `CONNECTION_DUPLICATE`, `SOURCE_PORT_INVALID`, `TARGET_PORT_INVALID`, `CYCLE`, `MERGE_TOPOLOGY`, and `TRIGGER_INCOMING`.
 
 N> Content problems, such as missing settings or invalid expressions, don't block an import. Validation reports them instead, so a workflow that was saved mid-edit can always be opened again.

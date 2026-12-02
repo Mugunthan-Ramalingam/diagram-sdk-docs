@@ -48,7 +48,7 @@ const workflow = ref(null);
 
 function onCreated() {
     const designer = workflow.value.ej2Instances;
-    designer.importWorkflow(workflowDefinition).catch((error) => {
+    designer.loadWorkflow(workflowDefinition).catch((error) => {
         console.error(error.code, error.message);
     });
 }

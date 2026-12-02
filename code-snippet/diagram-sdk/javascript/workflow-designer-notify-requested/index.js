@@ -10,7 +10,7 @@ var workflowDefinition = {
         { id: 'c2', sourceStepId: 'notify', targetStepId: 'end' }
     ]
 };
-function onNotifyRequested(args) {
+function onNotificationRequested(args) {
     // '/api/notify' stands for your application's notification endpoint.
     fetch('/api/notify', {
         method: 'POST',
@@ -29,15 +29,15 @@ function onNotifyRequested(args) {
         .catch(function (error) { return args.fail(error); });
 }
 function runWorkflow() {
-    designer.runExecution();
+    designer.runWorkflow();
 }
 var designer = new ej.workflowdesigner.WorkflowDesigner({
     width: '100%',
     height: '600px',
-    notifyRequested: onNotifyRequested
+    notificationRequested: onNotificationRequested
 });
 designer.appendTo('#workflowDesigner');
-designer.importWorkflow(workflowDefinition).catch(function (error) {
+designer.loadWorkflow(workflowDefinition).catch(function (error) {
     console.error(error.code, error.message);
 });
 document.getElementById('runWorkflow').addEventListener('click', runWorkflow);

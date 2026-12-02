@@ -14,14 +14,14 @@ var workflowDefinition = {
     ]
 };
 function runWorkflow() {
-    designer.runExecution();
+    designer.runWorkflow();
 }
 var designer = new ej2_workflow_designer_1.WorkflowDesigner({
     width: '100%',
     height: '600px'
 });
 designer.appendTo('#workflowDesigner');
-designer.importWorkflow(workflowDefinition).catch(function (error) {
+designer.loadWorkflow(workflowDefinition).catch(function (error) {
     console.error(error.code, error.message);
 });
 document.getElementById('runWorkflow').addEventListener('click', runWorkflow);

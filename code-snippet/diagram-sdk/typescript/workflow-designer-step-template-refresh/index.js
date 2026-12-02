@@ -28,20 +28,20 @@ function onSelectionChanged(args) {
     var previous = selectedStepId;
     selectedStepId = args.selectedItem && args.selectedItem.stepType ? args.selectedItem.id : '';
     if (previous) {
-        designer.refreshWorkflowStepTemplate(previous);
+        designer.refreshStepTemplate(previous);
     }
     if (selectedStepId) {
-        designer.refreshWorkflowStepTemplate(selectedStepId);
+        designer.refreshStepTemplate(selectedStepId);
     }
 }
 var designer = new ej2_workflow_designer_1.WorkflowDesigner({
     width: '100%',
     height: '600px',
-    workflowStepTemplate: stepTemplate,
-    stepDefaults: applyStepDefaults,
+    stepTemplate: stepTemplate,
+    getStepDefaults: applyStepDefaults,
     selectionChanged: onSelectionChanged
 });
 designer.appendTo('#workflowDesigner');
-designer.importWorkflow(workflowDefinition).catch(function (error) {
+designer.loadWorkflow(workflowDefinition).catch(function (error) {
     console.error(error.code, error.message);
 });

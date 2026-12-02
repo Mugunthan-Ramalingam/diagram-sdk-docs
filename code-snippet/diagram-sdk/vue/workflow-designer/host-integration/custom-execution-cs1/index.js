@@ -24,7 +24,7 @@ new Vue({
                 id="workflow"
                 width="100%"
                 height="600px"
-                :customExecutionRequested="onCustomExecutionRequested"
+                :customStepRequested="onCustomStepRequested"
                 :created="onCreated"></ejs-workflowdesigner>
         </div>
     `,
@@ -32,11 +32,11 @@ new Vue({
     methods: {
         onCreated: function () {
             const designer = this.$refs.workflow.ej2Instances;
-            designer.importWorkflow(workflowDefinition).catch((error) => {
+            designer.loadWorkflow(workflowDefinition).catch((error) => {
                 console.error(error.code, error.message);
             });
         },
-        onCustomExecutionRequested: function (args) {
+        onCustomStepRequested: function (args) {
             const props = args.step.props;
             if (props.actionType !== 'createInvoice') {
                 args.fail(new Error('Unsupported action: ' + props.actionType));
@@ -47,7 +47,7 @@ new Vue({
         },
         runWorkflow: function () {
             const designer = this.$refs.workflow.ej2Instances;
-            designer.runExecution();
+            designer.runWorkflow();
         }
     }
 });

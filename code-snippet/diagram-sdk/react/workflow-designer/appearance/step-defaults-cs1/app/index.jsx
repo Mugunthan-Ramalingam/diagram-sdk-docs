@@ -21,7 +21,7 @@ function App() {
     const workflowInstance = React.useRef(null);
 
     React.useEffect(() => {
-        workflowInstance.current?.importWorkflow(workflowDefinition).catch((error) => {
+        workflowInstance.current?.loadWorkflow(workflowDefinition).catch((error) => {
             console.error(error.code, error.message);
         });
     }, []);
@@ -43,7 +43,7 @@ function App() {
             ref={workflowInstance}
             width="100%"
             height="600px"
-            stepDefaults={applyStepDefaults}
+            getStepDefaults={applyStepDefaults}
         />
     );
 }

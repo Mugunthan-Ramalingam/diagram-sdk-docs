@@ -18,7 +18,7 @@ var designer = new ej.workflowdesigner.WorkflowDesigner({
     height: '600px'
 });
 designer.appendTo('#workflowDesigner');
-designer.importWorkflow(workflowDefinition).catch(function (error) {
+designer.loadWorkflow(workflowDefinition).catch(function (error) {
     console.error(error.code, error.message);
 });
 document.getElementById('validateButton').addEventListener('click', validateButton);

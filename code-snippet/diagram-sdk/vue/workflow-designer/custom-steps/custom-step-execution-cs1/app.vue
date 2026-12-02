@@ -5,8 +5,8 @@
             id="workflow"
             width="100%"
             height="600px"
-            :stepCollectionSettings="stepCollectionSettings"
-            :customExecutionRequested="onCustomExecutionRequested"
+            :stepPaletteSettings="stepPaletteSettings"
+            :customStepRequested="onCustomStepRequested"
             :created="onCreated"></ejs-workflowdesigner>
     </div>
 </template>
@@ -27,12 +27,12 @@ const workflowDefinition = {
     ]
 };
 
-const stepCollectionSettings = {
-    custom: [{
+const stepPaletteSettings = {
+    customSteps: [{
             id: 'check-credit-score',
-            name: 'Check Credit Score',
+            label: 'Check Credit Score',
             description: 'Looks up the credit score of an applicant.',
-            iconCss: 'e-icons e-check',
+            appearance: { iconCss: 'e-icons e-check' },
             fields: [
                 { key: 'applicant', label: 'Applicant', type: 'TextBox', required: true },
                 { key: 'bureau', label: 'Credit bureau', type: 'DropDownList', defaultValue: 'experian',
@@ -50,17 +50,17 @@ export default {
     },
     data: function () {
         return {
-            stepCollectionSettings: stepCollectionSettings
+            stepPaletteSettings: stepPaletteSettings
         };
     },
     methods: {
         onCreated: function () {
             const designer = this.$refs.workflow.ej2Instances;
-            designer.importWorkflow(workflowDefinition).catch((error) => {
+            designer.loadWorkflow(workflowDefinition).catch((error) => {
                 console.error(error.code, error.message);
             });
         },
-        onCustomExecutionRequested: function (args) {
+        onCustomStepRequested: function (args) {
             if (args.step.customStepId !== 'check-credit-score') {
                 args.fail(new Error('Unknown custom step: ' + args.step.customStepId));
                 return;
@@ -74,7 +74,7 @@ export default {
         },
         runWorkflow: function () {
             const designer = this.$refs.workflow.ej2Instances;
-            designer.runExecution();
+            designer.runWorkflow();
         }
     }
 };

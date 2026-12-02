@@ -3,7 +3,7 @@ import * as ReactDOM from 'react-dom/client';
 import { WorkflowDesignerComponent } from '@syncfusion/ej2-react-workflow-designer';
 import type { WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
-type WorkflowInput = Parameters<WorkflowDesignerComponent['importWorkflow']>[0];
+type WorkflowInput = Parameters<WorkflowDesignerComponent['loadWorkflow']>[0];
 
 const workflowDefinition: WorkflowInput = {
     schemaVersion: '1.0', id: 'condition-workflow', name: 'Condition branches',
@@ -24,7 +24,7 @@ function App() {
     const workflowInstance = React.useRef<WorkflowDesignerComponent>(null);
 
     React.useEffect(() => {
-        workflowInstance.current?.importWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
+        workflowInstance.current?.loadWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
             console.error(error.code, error.message);
         });
     }, []);

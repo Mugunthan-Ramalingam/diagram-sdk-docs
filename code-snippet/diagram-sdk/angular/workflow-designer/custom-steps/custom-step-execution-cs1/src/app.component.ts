@@ -1,8 +1,8 @@
 import { Component, ViewChild } from '@angular/core';
 import { WorkflowDesignerComponent, WorkflowDesignerModule } from '@syncfusion/ej2-angular-workflow-designer';
-import type { WorkflowCustomExecutionRequestedEventArgs, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
+import type { WorkflowCustomStepRequestedEventArgs, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
-type WorkflowInput = Parameters<WorkflowDesignerComponent['importWorkflow']>[0];
+type WorkflowInput = Parameters<WorkflowDesignerComponent['loadWorkflow']>[0];
 
 @Component({
     imports: [WorkflowDesignerModule],
@@ -14,8 +14,8 @@ type WorkflowInput = Parameters<WorkflowDesignerComponent['importWorkflow']>[0];
             id="workflow"
             width="100%"
             height="600px"
-            [stepCollectionSettings]="stepCollectionSettings"
-            (customExecutionRequested)="onCustomExecutionRequested($event)"
+            [stepPaletteSettings]="stepPaletteSettings"
+            (customStepRequested)="onCustomStepRequested($event)"
             (created)="onCreated()"></ejs-workflowdesigner>
     `
 })
@@ -36,12 +36,12 @@ export class AppComponent {
         ]
     };
 
-    public stepCollectionSettings: WorkflowDesignerComponent['stepCollectionSettings'] = {
-        custom: [{
+    public stepPaletteSettings: WorkflowDesignerComponent['stepPaletteSettings'] = {
+        customSteps: [{
             id: 'check-credit-score',
-            name: 'Check Credit Score',
+            label: 'Check Credit Score',
             description: 'Looks up the credit score of an applicant.',
-            iconCss: 'e-icons e-check',
+            appearance: { iconCss: 'e-icons e-check' },
             fields: [
                 { key: 'applicant', label: 'Applicant', type: 'TextBox', required: true },
                 { key: 'bureau', label: 'Credit bureau', type: 'DropDownList', defaultValue: 'experian',
@@ -58,12 +58,12 @@ export class AppComponent {
             return;
         }
 
-        designer.importWorkflow(this.workflowDefinition).catch((error: WorkflowImportError) => {
+        designer.loadWorkflow(this.workflowDefinition).catch((error: WorkflowImportError) => {
             console.error(error.code, error.message);
         });
     }
 
-    public onCustomExecutionRequested(args: WorkflowCustomExecutionRequestedEventArgs): void {
+    public onCustomStepRequested(args: WorkflowCustomStepRequestedEventArgs): void {
         if (args.step.customStepId !== 'check-credit-score') {
             args.fail(new Error('Unknown custom step: ' + args.step.customStepId));
             return;
@@ -82,6 +82,6 @@ export class AppComponent {
             return;
         }
 
-        designer.runExecution();
+        designer.runWorkflow();
     }
 }

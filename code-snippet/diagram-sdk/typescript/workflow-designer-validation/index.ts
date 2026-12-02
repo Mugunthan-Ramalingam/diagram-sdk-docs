@@ -1,6 +1,6 @@
 import { WorkflowDesigner, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
-type WorkflowInput = Parameters<WorkflowDesigner['importWorkflow']>[0];
+type WorkflowInput = Parameters<WorkflowDesigner['loadWorkflow']>[0];
 
 const workflowDefinition: WorkflowInput = {
     schemaVersion: '1.0', id: 'validation-workflow', name: 'Validation',
@@ -24,7 +24,7 @@ const designer: WorkflowDesigner = new WorkflowDesigner({
     height: '600px'
 });
 designer.appendTo('#workflowDesigner');
-designer.importWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
+designer.loadWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
     console.error(error.code, error.message);
 });
 document.getElementById('validateButton')!.addEventListener('click', validateButton);

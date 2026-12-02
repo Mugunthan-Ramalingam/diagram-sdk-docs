@@ -1,6 +1,6 @@
-import { WorkflowDesigner, WorkflowNotifyRequestedEventArgs, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
+import { WorkflowDesigner, WorkflowNotificationRequestedEventArgs, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
-type WorkflowInput = Parameters<WorkflowDesigner['importWorkflow']>[0];
+type WorkflowInput = Parameters<WorkflowDesigner['loadWorkflow']>[0];
 
 const workflowDefinition: WorkflowInput = {
     schemaVersion: '1.0', id: 'notify-workflow', name: 'Notify customer',
@@ -15,7 +15,7 @@ const workflowDefinition: WorkflowInput = {
     ]
 };
 
-function onNotifyRequested(args: WorkflowNotifyRequestedEventArgs): void {
+function onNotificationRequested(args: WorkflowNotificationRequestedEventArgs): void {
     // '/api/notify' stands for your application's notification endpoint.
     fetch('/api/notify', {
         method: 'POST',
@@ -35,16 +35,16 @@ function onNotifyRequested(args: WorkflowNotifyRequestedEventArgs): void {
 }
 
 function runWorkflow(): void {
-    designer.runExecution();
+    designer.runWorkflow();
 }
 
 const designer: WorkflowDesigner = new WorkflowDesigner({
     width: '100%',
     height: '600px',
-    notifyRequested: onNotifyRequested
+    notificationRequested: onNotificationRequested
 });
 designer.appendTo('#workflowDesigner');
-designer.importWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
+designer.loadWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
     console.error(error.code, error.message);
 });
 document.getElementById('runWorkflow')!.addEventListener('click', runWorkflow);

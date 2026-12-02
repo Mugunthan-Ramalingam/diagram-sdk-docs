@@ -3,7 +3,7 @@ import * as ReactDOM from 'react-dom/client';
 import { WorkflowDesignerComponent } from '@syncfusion/ej2-react-workflow-designer';
 import type { WorkflowStepTemplateArgs, WorkflowStep, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
-type WorkflowInput = Parameters<WorkflowDesignerComponent['importWorkflow']>[0];
+type WorkflowInput = Parameters<WorkflowDesignerComponent['loadWorkflow']>[0];
 
 const workflowDefinition: WorkflowInput = {
     schemaVersion: '1.0', id: 'template-workflow', name: 'Step template',
@@ -22,17 +22,17 @@ function App() {
     const workflowInstance = React.useRef<WorkflowDesignerComponent>(null);
 
     React.useEffect(() => {
-        workflowInstance.current?.importWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
+        workflowInstance.current?.loadWorkflow(workflowDefinition).catch((error: WorkflowImportError) => {
             console.error(error.code, error.message);
         });
     }, []);
 
     function stepTemplate(args: WorkflowStepTemplateArgs): HTMLElement {
         const statusText: { [state: string]: string } = {
-            idle: 'Not run yet', running: 'Running', completed: 'Completed', failed: 'Failed'
+            Idle: 'Not run yet', Running: 'Running', Completed: 'Completed', Failed: 'Failed'
         };
         const card: HTMLElement = document.createElement('div');
-        card.className = 'step-card step-' + args.state;
+        card.className = 'step-card step-' + args.state.toLowerCase();
         const title: HTMLElement = document.createElement('strong');
         title.textContent = args.step.label;      // textContent keeps user-entered labels safe
         const type: HTMLElement = document.createElement('span');
@@ -55,7 +55,7 @@ function App() {
             return;
         }
 
-        designer.runExecution();
+        designer.runWorkflow();
     }
 
     return (
@@ -66,8 +66,8 @@ function App() {
                 ref={workflowInstance}
                 width="100%"
                 height="600px"
-                workflowStepTemplate={stepTemplate}
-                stepDefaults={applyStepDefaults}
+                stepTemplate={stepTemplate}
+                getStepDefaults={applyStepDefaults}
             />
         </>
     );

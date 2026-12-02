@@ -5,7 +5,7 @@
             id="workflow"
             width="100%"
             height="600px"
-            :notifyRequested="onNotifyRequested"
+            :notificationRequested="onNotificationRequested"
             :created="onCreated"></ejs-workflowdesigner>
     </div>
 </template>
@@ -31,12 +31,12 @@ const workflow = ref(null);
 
 function onCreated() {
     const designer = workflow.value.ej2Instances;
-    designer.importWorkflow(workflowDefinition).catch((error) => {
+    designer.loadWorkflow(workflowDefinition).catch((error) => {
         console.error(error.code, error.message);
     });
 }
 
-function onNotifyRequested(args) {
+function onNotificationRequested(args) {
     // '/api/notify' stands for your application's notification endpoint.
     fetch('/api/notify', {
         method: 'POST',
@@ -57,7 +57,7 @@ function onNotifyRequested(args) {
 
 function runWorkflow() {
     const designer = workflow.value.ej2Instances;
-    designer.runExecution();
+    designer.runWorkflow();
 }
 </script>
 

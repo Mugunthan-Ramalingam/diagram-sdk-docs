@@ -10,7 +10,7 @@ var workflowDefinition = {
         { id: 'c2', sourceStepId: 'custom', targetStepId: 'end' }
     ]
 };
-function onCustomExecutionRequested(args) {
+function onCustomStepRequested(args) {
     var props = args.step.props;
     if (props.actionType !== 'createInvoice') {
         args.fail(new Error('Unsupported action: ' + props.actionType));
@@ -20,15 +20,15 @@ function onCustomExecutionRequested(args) {
     alert('Custom execution completed!');
 }
 function runWorkflow() {
-    designer.runExecution();
+    designer.runWorkflow();
 }
 var designer = new ej.workflowdesigner.WorkflowDesigner({
     width: '100%',
     height: '600px',
-    customExecutionRequested: onCustomExecutionRequested
+    customStepRequested: onCustomStepRequested
 });
 designer.appendTo('#workflowDesigner');
-designer.importWorkflow(workflowDefinition).catch(function (error) {
+designer.loadWorkflow(workflowDefinition).catch(function (error) {
     console.error(error.code, error.message);
 });
 document.getElementById('runWorkflow').addEventListener('click', runWorkflow);

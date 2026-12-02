@@ -2,7 +2,7 @@ import { Component, ViewChild } from '@angular/core';
 import { WorkflowDesignerComponent, WorkflowDesignerModule } from '@syncfusion/ej2-angular-workflow-designer';
 import type { WorkflowStepTemplateArgs, WorkflowStep, WorkflowSelectionChangedEventArgs, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
-type WorkflowInput = Parameters<WorkflowDesignerComponent['importWorkflow']>[0];
+type WorkflowInput = Parameters<WorkflowDesignerComponent['loadWorkflow']>[0];
 
 @Component({
     imports: [WorkflowDesignerModule],
@@ -13,8 +13,8 @@ type WorkflowInput = Parameters<WorkflowDesignerComponent['importWorkflow']>[0];
             id="workflow"
             width="100%"
             height="600px"
-            [workflowStepTemplate]="stepTemplate"
-            [stepDefaults]="applyStepDefaults"
+            [stepTemplate]="stepTemplate"
+            [getStepDefaults]="applyStepDefaults"
             (selectionChanged)="onSelectionChanged($event)"
             (created)="onCreated()"></ejs-workflowdesigner>
     `
@@ -44,7 +44,7 @@ export class AppComponent {
             return;
         }
 
-        designer.importWorkflow(this.workflowDefinition).catch((error: WorkflowImportError) => {
+        designer.loadWorkflow(this.workflowDefinition).catch((error: WorkflowImportError) => {
             console.error(error.code, error.message);
         });
     }
@@ -69,7 +69,7 @@ export class AppComponent {
 
         const previous: string = this.selectedStepId;
         this.selectedStepId = args.selectedItem && (args.selectedItem as { stepType?: string }).stepType ? args.selectedItem.id : '';
-        if (previous) { designer.refreshWorkflowStepTemplate(previous); }
-        if (this.selectedStepId) { designer.refreshWorkflowStepTemplate(this.selectedStepId); }
+        if (previous) { designer.refreshStepTemplate(previous); }
+        if (this.selectedStepId) { designer.refreshStepTemplate(this.selectedStepId); }
     }
 }

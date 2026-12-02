@@ -102,7 +102,7 @@ export default {
 {% endhighlight %}
 {% endtabs %}
 
-Add a step before the connections that use it, because a connection is added only when both of its steps exist. New steps receive the values of [`stepDefaults`](./appearance#step-defaults), and new connections receive the values of [`connectionDefaults`](./appearance#connection-defaults).
+Add a step before the connections that use it, because a connection is added only when both of its steps exist. New steps receive the values of [`getStepDefaults`](./appearance#step-defaults), and new connections receive the values of [`getConnectionDefaults`](./appearance#connection-defaults).
 
 The method ignores the item and returns `false` in the following cases:
 

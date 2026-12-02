@@ -1,8 +1,8 @@
 import { Component, ViewChild } from '@angular/core';
 import { WorkflowDesignerComponent, WorkflowDesignerModule } from '@syncfusion/ej2-angular-workflow-designer';
-import type { WorkflowCustomExecutionRequestedEventArgs, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
+import type { WorkflowCustomStepRequestedEventArgs, WorkflowImportError } from '@syncfusion/ej2-workflow-designer';
 
-type WorkflowInput = Parameters<WorkflowDesignerComponent['importWorkflow']>[0];
+type WorkflowInput = Parameters<WorkflowDesignerComponent['loadWorkflow']>[0];
 
 @Component({
     imports: [WorkflowDesignerModule],
@@ -14,7 +14,7 @@ type WorkflowInput = Parameters<WorkflowDesignerComponent['importWorkflow']>[0];
             id="workflow"
             width="100%"
             height="600px"
-            (customExecutionRequested)="onCustomExecutionRequested($event)"
+            (customStepRequested)="onCustomStepRequested($event)"
             (created)="onCreated()"></ejs-workflowdesigner>
     `
 })
@@ -41,12 +41,12 @@ export class AppComponent {
             return;
         }
 
-        designer.importWorkflow(this.workflowDefinition).catch((error: WorkflowImportError) => {
+        designer.loadWorkflow(this.workflowDefinition).catch((error: WorkflowImportError) => {
             console.error(error.code, error.message);
         });
     }
 
-    public onCustomExecutionRequested(args: WorkflowCustomExecutionRequestedEventArgs): void {
+    public onCustomStepRequested(args: WorkflowCustomStepRequestedEventArgs): void {
         const props: { actionType: string; input: { orderId: string } } = args.step.props as {
             actionType: string;
             input: { orderId: string };
@@ -65,6 +65,6 @@ export class AppComponent {
             return;
         }
 
-        designer.runExecution();
+        designer.runWorkflow();
     }
 }

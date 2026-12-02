@@ -15,10 +15,10 @@ var workflowDefinition = {
 };
 function stepTemplate(args) {
     var statusText = {
-        idle: 'Not run yet', running: 'Running', completed: 'Completed', failed: 'Failed'
+        Idle: 'Not run yet', Running: 'Running', Completed: 'Completed', Failed: 'Failed'
     };
     var card = document.createElement('div');
-    card.className = 'step-card step-' + args.state;
+    card.className = 'step-card step-' + args.state.toLowerCase();
     var title = document.createElement('strong');
     title.textContent = args.step.label; // textContent keeps user-entered labels safe
     var type = document.createElement('span');
@@ -34,16 +34,16 @@ function applyStepDefaults(step) {
     return step;
 }
 function runWorkflow() {
-    designer.runExecution();
+    designer.runWorkflow();
 }
 var designer = new ej2_workflow_designer_1.WorkflowDesigner({
     width: '100%',
     height: '600px',
-    workflowStepTemplate: stepTemplate,
-    stepDefaults: applyStepDefaults
+    stepTemplate: stepTemplate,
+    getStepDefaults: applyStepDefaults
 });
 designer.appendTo('#workflowDesigner');
-designer.importWorkflow(workflowDefinition).catch(function (error) {
+designer.loadWorkflow(workflowDefinition).catch(function (error) {
     console.error(error.code, error.message);
 });
 document.getElementById('runWorkflow').addEventListener('click', runWorkflow);
