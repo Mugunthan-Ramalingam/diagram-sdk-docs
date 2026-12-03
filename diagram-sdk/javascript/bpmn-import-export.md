@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Import and Export BPMN 2.0 in JavaScript Diagram | Syncfusion®
-description: Import BPMN 2.0 XML files into the Syncfusion® JavaScript Diagram and export diagrams as BPMN XML.
+description: Learn how to import BPMN 2.0 XML files into the Syncfusion® JavaScript Diagram and export diagrams as BPMN XML.
 platform: diagram-sdk
 control: BPMN Import and Export
 documentation: ug
